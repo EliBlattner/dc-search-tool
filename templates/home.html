@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Doctrine and Covenants Search Portal</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <h1>The Doctrine and Covenants</h1>
+      <p class="sub">Search portal inspired by the classic scripture search layout</p>
+      <p class="meta">Dataset: {{ source }} • Verses indexed: {{ total }}</p>
+      <p class="meta"><a class="book-link" href="/legal">Copyright & Sources</a></p>
+    </header>
+
+    <nav class="menu-grid">
+      <a class="menu-card" href="/simple">
+        <h2>Simple Searches</h2>
+        <p>Single word and phrase searches throughout the Doctrine and Covenants corpus.</p>
+      </a>
+      <a class="menu-card" href="/proximity">
+        <h2>Proximity Searches</h2>
+        <p>Find the co-occurrence of two or three words or phrases.</p>
+      </a>
+      <a class="menu-card" href="/boolean">
+        <h2>Boolean Searches</h2>
+        <p>Find combinations of two or three words in a given verse.</p>
+      </a>
+      <a class="menu-card" href="/browse">
+        <h2>Browse Doctrine and Covenants Books</h2>
+        <p>Select individual books and sections in the included D&C + Pearl corpus.</p>
+      </a>
+    </nav>
+  </div>
+</body>
+</html>

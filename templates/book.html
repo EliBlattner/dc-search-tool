@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ book }} -- Read</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="page narrow">
+    <a class="back" href="/browse">← Browse Books</a>
+    <h1>{{ book }}</h1>
+
+    <form class="panel" method="get">
+      <label>Chapter:</label>
+      <select name="chapter">
+        <option value="all" {% if current_chapter == 'all' %}selected{% endif %}>All chapters</option>
+        {% for c in chapters %}
+          <option value="{{ c }}" {% if current_chapter == (c|string) %}selected{% endif %}>Chapter {{ c }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit">Open</button>
+    </form>
+
+    <p class="meta">Source: {{ source }} • Showing {{ verses|length }} verses</p>
+
+    <ol class="results">
+      {% for v in verses %}
+        <li>
+          <div class="ref">{{ v.ref }}</div>
+          <div>{{ v.text }}</div>
+        </li>
+      {% endfor %}
+    </ol>
+  </div>
+</body>
+</html>

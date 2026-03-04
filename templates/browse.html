@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Doctrine and Covenants -- Browse</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="page narrow">
+    <a class="back" href="/">← Home</a>
+    <h1>The Doctrine and Covenants</h1>
+
+    <ul class="browse-list">
+      {% for s in sections %}
+        <li>
+          <a class="book-link" href="/book/{{ s.book|urlencode }}">
+            <strong>{{ s.book.upper() }}</strong>
+          </a>
+          <span>({{ s.count }} verses)</span>
+        </li>
+      {% endfor %}
+    </ul>
+
+    <p class="meta">Source: {{ source }}</p>
+    <p class="meta"><a class="book-link" href="/legal">Copyright & Sources</a></p>
+  </div>
+</body>
+</html>

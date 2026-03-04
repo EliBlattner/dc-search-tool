@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Doctrine and Covenants -- Boolean Searches</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="page narrow">
+    <a class="back" href="/">← Home</a>
+    <h1>The Doctrine and Covenants -- Boolean Searches</h1>
+
+    <form class="panel" method="get" action="/boolean">
+      <label>( Search: ) within the same verse</label>
+      <div class="boolean-row">
+        <input type="text" name="t1" value="{{ t1 }}" placeholder="Term 1" />
+        <select name="op12">
+          <option value="AND" {% if op12=='AND' %}selected{% endif %}>AND</option>
+          <option value="OR" {% if op12=='OR' %}selected{% endif %}>OR</option>
+          <option value="AND NOT" {% if op12=='AND NOT' %}selected{% endif %}>AND NOT</option>
+        </select>
+        <input type="text" name="t2" value="{{ t2 }}" placeholder="Term 2" />
+      </div>
+      <div class="boolean-row">
+        <select name="op23">
+          <option value="AND" {% if op23=='AND' %}selected{% endif %}>AND</option>
+          <option value="OR" {% if op23=='OR' %}selected{% endif %}>OR</option>
+          <option value="AND NOT" {% if op23=='AND NOT' %}selected{% endif %}>AND NOT</option>
+        </select>
+        <input type="text" name="t3" value="{{ t3 }}" placeholder="Optional Term 3" />
+      </div>
+
+      <label>Restrict by book:</label>
+      <select name="book">
+        <option value="" {% if not book %}selected{% endif %}>All included books</option>
+        {% for b in books %}
+          <option value="{{ b }}" {% if b == book %}selected{% endif %}>{{ b }}</option>
+        {% endfor %}
+      </select>
+
+      <label>For sets larger than 100 results, view:</label>
+      <select name="view">
+        <option value="100" {% if view=='100' %}selected{% endif %}>First 100</option>
+        <option value="250" {% if view=='250' %}selected{% endif %}>First 250</option>
+        <option value="500" {% if view=='500' %}selected{% endif %}>First 500</option>
+        <option value="all" {% if view=='all' %}selected{% endif %}>All results</option>
+      </select>
+
+      <button type="submit">Search</button>
+    </form>
+
+    <p class="meta">Matches: {{ total }} • Source: {{ source }}</p>
+
+    <ol class="results">
+      {% for r in results %}
+        <li>
+          <div class="ref">{{ r.ref }}</div>
+          <div>{{ r.text }}</div>
+        </li>
+      {% endfor %}
+    </ol>
+  </div>
+</body>
+</html>

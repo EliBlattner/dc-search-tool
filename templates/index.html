@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>D&C Search</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <h1>D&C Search</h1>
+    <form id="searchForm" onsubmit="return false;">
+      <input id="q" placeholder="Enter word or phrase" autofocus autocomplete="off">
+      <button id="go">Search</button>
+    </form>
+    <div id="summary"></div>
+    <ol id="results"></ol>
+  </main>
+
+<script>
+async function doSearch(){
+  const q = document.getElementById('q').value.trim();
+  const summary = document.getElementById('summary');
+  const list = document.getElementById('results');
+
+  if(!q){
+    summary.textContent = '';
+    list.innerHTML = '';
+    return;
+  }
+
+  const resp = await fetch('/search?q=' + encodeURIComponent(q));
+  const data = await resp.json();
+  summary.textContent = `Total occurrences: ${data.total}`;
+
+  list.innerHTML = '';
+  data.results.forEach((r, idx) => {
+    const li = document.createElement('li');
+
+    const header = document.createElement('div');
+    header.className = 'meta';
+    header.textContent = `#${idx + 1} • Line ${r.line}`;
+
+    const text = document.createElement('pre');
+    text.innerHTML = highlightSpan(r.text, r.start, r.end);
+
+    li.appendChild(header);
+    li.appendChild(text);
+
+    if(r.prev || r.next){
+      const ctx = document.createElement('div');
+      ctx.className = 'ctx';
+      ctx.innerHTML = `<small>Prev: ${escapeHtml(r.prev)}</small><br><small>Next: ${escapeHtml(r.next)}</small>`;
+      li.appendChild(ctx);
+    }
+
+    list.appendChild(li);
+  });
+}
+
+function escapeHtml(s){
+  return (s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function highlightSpan(text, start, end){
+  const safe = text || '';
+  const a = Math.max(0, Math.min(start, safe.length));
+  const b = Math.max(a, Math.min(end, safe.length));
+  return `${escapeHtml(safe.slice(0, a))}<mark>${escapeHtml(safe.slice(a, b))}</mark>${escapeHtml(safe.slice(b))}`;
+}
+
+document.getElementById('go').addEventListener('click', doSearch);
+document.getElementById('q').addEventListener('keydown', (e)=>{ if(e.key==='Enter'){doSearch();} });
+</script>
+</body>
+</html>

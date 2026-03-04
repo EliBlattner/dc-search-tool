@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Doctrine and Covenants -- Proximity Searches</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="page narrow">
+    <a class="back" href="/">← Home</a>
+    <h1>The Doctrine and Covenants -- Proximity Searches</h1>
+
+    <form class="panel" method="get" action="/proximity">
+      <label>Search for texts that include:</label>
+      <input type="text" name="t1" value="{{ t1 }}" placeholder="Term 1" />
+      <input type="text" name="t2" value="{{ t2 }}" placeholder="Term 2" />
+      <div class="inline">
+        <span>(within</span>
+        <input class="small" type="number" min="1" name="d12" value="{{ d12 }}" />
+        <span>characters)</span>
+      </div>
+      <input type="text" name="t3" value="{{ t3 }}" placeholder="Optional Term 3" />
+      <div class="inline">
+        <span>(within</span>
+        <input class="small" type="number" min="1" name="d23" value="{{ d23 }}" />
+        <span>characters)</span>
+      </div>
+
+      <label>Restrict by book:</label>
+      <select name="book">
+        <option value="" {% if not book %}selected{% endif %}>All included books</option>
+        {% for b in books %}
+          <option value="{{ b }}" {% if b == book %}selected{% endif %}>{{ b }}</option>
+        {% endfor %}
+      </select>
+
+      <label>For sets larger than 100 results, view:</label>
+      <select name="view">
+        <option value="100" {% if view=='100' %}selected{% endif %}>First 100</option>
+        <option value="250" {% if view=='250' %}selected{% endif %}>First 250</option>
+        <option value="500" {% if view=='500' %}selected{% endif %}>First 500</option>
+        <option value="all" {% if view=='all' %}selected{% endif %}>All results</option>
+      </select>
+
+      <button type="submit">Search</button>
+    </form>
+
+    <p class="meta">Matches: {{ total }} • Source: {{ source }}</p>
+
+    <ol class="results">
+      {% for r in results %}
+        <li>
+          <div class="ref">{{ r.ref }}</div>
+          <div>{{ r.text }}</div>
+        </li>
+      {% endfor %}
+    </ol>
+  </div>
+</body>
+</html>
