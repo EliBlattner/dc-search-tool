@@ -4,5 +4,6 @@ A Flask web app for searching Doctrine and Covenants + Pearl of Great Price cont
 
 ## Accessing
 
-Live Render.com server: https://dc-search-tool.onrender.com/
+My Live Render.com server: https://dc-search-tool.onrender.com/
 
+If you'd like to make changes or host this codebase on your own domain, just fork this repo for yourself and use that.
